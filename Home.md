@@ -34,6 +34,7 @@ port // four (sic!) bytes, the port the node is running on
 
 ## e
 Semantics: _event_
+
 Accepts events to be stored in database and processed later.
 
 Opcode is followed by:
@@ -72,6 +73,7 @@ Operation has failed.
 
 ## r
 Semantics: _replication_
+
 Internal packet. It is used to replicate data from one node to another.
 
 Opcode is followed by:
@@ -92,6 +94,7 @@ peer port // four (sic!) bytes, the port the peer is running on
 ```
 
 "record id", "record length" and "record" are repeated sequentially for each record.
+
 "peer hostname length", "peer hostname" and "peer port" are repeated sequentially for each peer.
 
 There are two kinds of reply:
@@ -111,6 +114,7 @@ Data could not be saved.
 
 ## c
 Semantics: _check_
+
 Internal packet. Checks if the record has been processed.
 
 Opcode is followed by:
@@ -139,6 +143,7 @@ Record has been worked on for too long, or is still present in DB, but is unreac
 
 ## i
 Semantics: _I will do this myself!_
+
 Internal packet. Request of approval for the record to be processed by the node this record has been replicated to.
 
 Opcode is followed by:
@@ -167,6 +172,7 @@ It is forbidden for requester to process this record by itself.
 
 ## x
 Semantics: the cross used to cross out something that is not needed anymore.
+
 Internal packet. Remove the record from internal storage.
 
 Opcode is followed by:
@@ -182,6 +188,7 @@ There is no reply.
 
 ## h
 Semantics: _hello_.
+
 Internal packet. Used for peer discovery purposes.
 
 Opcode is followed by:
